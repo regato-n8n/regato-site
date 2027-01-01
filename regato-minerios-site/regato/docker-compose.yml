@@ -1,0 +1,29 @@
+services:
+  regato:
+    image: node:22-alpine
+    restart: unless-stopped
+    working_dir: /app
+    environment:
+      REPO: ${REPO}
+      SITE_URL: https://teste.sdgneurallabs.tech
+      ADMIN_USER: admin
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      SMTP_HOST: smtp.gmail.com
+      SMTP_PORT: "465"
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      TRUST_PROXY: "1"
+    command: sh -c 'if [ ! -f server.js ]; then apk add --no-cache git && git clone --depth 1 "$$REPO" /tmp/r && cp -r /tmp/r/. /app/; fi && npm install --omit=dev && exec node server.js'
+    volumes:
+      - app:/app
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.regato.rule=Host(`teste.sdgneurallabs.tech`)
+      - traefik.http.routers.regato.priority=1000
+      - traefik.http.routers.regato.entrypoints=websecure
+      - traefik.http.routers.regato.tls.certresolver=letsencrypt
+      - traefik.http.routers.regato.middlewares=regato-noindex
+      - traefik.http.middlewares.regato-noindex.headers.customresponseheaders.X-Robots-Tag=noindex, nofollow
+      - traefik.http.services.regato.loadbalancer.server.port=3000
+volumes:
+  app:

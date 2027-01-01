@@ -1,0 +1,48 @@
+# Cada versão (REF) fica em sua própria pasta; nada é apagado entre versões.
+services:
+  site:
+    image: node:22-alpine
+    restart: unless-stopped
+    init: true
+    environment:
+      REF: ${REF}
+      SITE_URL: https://testes.sdglabs.tech
+      TRUST_PROXY: "1"
+      DATA_DIR: /data
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      ADMIN_RESET: ${ADMIN_RESET:-}
+    command:
+      - sh
+      - -ec
+      - |
+        mkdir -p "/app/$$REF" && cd "/app/$$REF"
+        if [ ! -f .pronto ]; then
+          wget -qO /tmp/site.tgz "https://codeload.github.com/regato-n8n/regato-site/tar.gz/$$REF"
+          tar xzf /tmp/site.tgz --strip-components=1
+          npm ci --omit=dev --no-audit --no-fund
+          touch .pronto
+        fi
+        chown node:node /data
+        exec su -s /bin/sh -c 'exec node --disable-warning=ExperimentalWarning src/server.js' node
+    volumes:
+      - app:/app
+      - dados:/data
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/healthz"]
+      interval: 30s
+      timeout: 5s
+      start_period: 120s
+    mem_limit: 768m
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.regato-testes.rule=Host(`testes.sdglabs.tech`)
+      - traefik.http.routers.regato-testes.priority=1000
+      - traefik.http.routers.regato-testes.entrypoints=websecure
+      - traefik.http.routers.regato-testes.tls.certresolver=letsencrypt
+      - traefik.http.services.regato-testes.loadbalancer.server.port=3000
+volumes:
+  app:
+  dados:
