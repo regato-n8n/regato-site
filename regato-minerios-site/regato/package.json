@@ -1,1 +1,0 @@
-{"name":"regato-minerios","private":true,"type":"module","engines":{"node":">=20.11"},"scripts":{"start":"node --env-file=.env server.js"},"dependencies":{"nodemailer":"^7.0.0"}}
