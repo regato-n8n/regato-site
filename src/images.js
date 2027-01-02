@@ -11,9 +11,11 @@ const DIR = join(DATA_DIR, 'img');
 const OPTS = { limitInputPixels: 60e6, failOn: 'error' };
 const ver = () => randomBytes(5).toString('hex');
 
-export const imageUrl = (slot, w) => `/img/${slot}-${w}.webp?v=${get('images')[slot] || '1'}`;
+export const imageUrl = (slot, w) => `/img/${slot}-${w}.webp?v=${get('images')[slot] || '2'}`; // suba este número ao trocar as fotos padrão (cache longo)
+/** Larguras disponíveis: as fotos padrão podem ter versões maiores; as enviadas no painel usam WIDTHS. */
+export const imageWidths = slot => (!get('images')[slot] && SLOTS[slot].widths) || WIDTHS;
 export function imagePath(slot, w) {
-  if (!SLOTS[slot] || !WIDTHS.includes(w)) return null;
+  if (!SLOTS[slot] || !imageWidths(slot).includes(w)) return null;
   const v = get('images')[slot];
   return v ? join(DIR, `${slot}.${v}-${w}.webp`) : join(ASSETS, `${slot}-${w}.webp`);
 }

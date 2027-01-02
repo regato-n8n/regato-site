@@ -1,7 +1,7 @@
 import { get } from './store.js';
 import { esc, br } from './util.js';
-import { imageUrl, logoUrl } from './images.js';
-import { SLOTS, WIDTHS } from './slots.js';
+import { imageUrl, imageWidths, logoUrl } from './images.js';
+import { SLOTS } from './slots.js';
 import { MATERIAIS } from './validate.js';
 
 const WA_ICON = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.96L2 22l5.2-1.5A9.93 9.93 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.08.89.9-3-.2-.31a8.19 8.19 0 1 1 6.88 3.75Zm4.5-6.13c-.25-.13-1.46-.72-1.69-.8-.22-.09-.39-.13-.55.12-.17.25-.64.8-.78.97-.15.17-.29.19-.54.06a6.7 6.7 0 0 1-3.35-2.93c-.25-.43.25-.4.72-1.34.08-.17.04-.31-.02-.43-.06-.13-.55-1.34-.76-1.83-.2-.48-.4-.42-.55-.42h-.47c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.24 3.74 1.58.68 2.2.74 2.98.62.48-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.14-1.18-.06-.1-.23-.17-.48-.29Z"/></svg>';
@@ -12,7 +12,7 @@ export const waLink = s => (s.whatsapp ? `https://wa.me/${s.whatsapp}?text=${enc
 
 function picture(slot, { sizes, cls = '', eager = false, alt } = {}) {
   const s = SLOTS[slot];
-  return `<img class="${cls}" src="${imageUrl(slot, 1080)}" srcset="${WIDTHS.map(w => `${imageUrl(slot, w)} ${w}w`).join(', ')}" sizes="${sizes}" width="${s.w}" height="${s.h}" alt="${esc(alt ?? s.alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}>`;
+  return `<img class="${cls}" src="${imageUrl(slot, 1080)}" srcset="${imageWidths(slot).map(w => `${imageUrl(slot, w)} ${w}w`).join(', ')}" sizes="${sizes}" width="${s.w}" height="${s.h}" alt="${esc(alt ?? s.alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}>`;
 }
 const logo = () => (logoUrl()
   ? `<img src="${logoUrl()}" alt="Regato Minérios" class="logo-img">`
@@ -147,7 +147,7 @@ export function homePage(build) {
 </div></section>
 
 <section class="form" id="contato">
-  ${picture('padrao', { sizes: '100vw', cls: 'form-frame' })}
+  ${picture('padrao', { sizes: '(min-width: 900px) 100vw, 1600px', cls: 'form-frame' })}
   <div class="form-panel">
     <div class="form-head"><h2>${T('for.titulo')}</h2><p>${T('for.texto')}</p></div>
     <form id="lead" novalidate>
