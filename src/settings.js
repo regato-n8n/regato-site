@@ -9,6 +9,19 @@ const line = (v, max) => str(v, max).replace(/[\r\n]+/g, ' ').trim();
 const emails = v => { const a = line(v, 500).split(',').map(s => s.trim()).filter(Boolean); if (!a.length || a.length > 5 || !a.every(validEmail)) bad('Confira o e-mail de destino.'); return a.join(', '); };
 const hex = v => (/^#[0-9a-f]{6}$/i.test(v) ? v : bad('Use cores no formato #RRGGBB.'));
 
+/** Aceita o link do perfil, com ou sem https, ou só o nome de usuário. Devolve sempre um link https da própria rede. */
+function social(v, name, hosts, userRe) {
+  const s = line(v, 300); if (!s) return '';
+  const err = () => bad(`${name}: cole o link do perfil ou escreva só o nome de usuário.`);
+  const user = s.replace(/^@/, '');
+  if (userRe.test(user) && !/\.com$/i.test(user)) return `https://www.${hosts[0]}/${user}`;
+  let u; try { u = new URL(/^https?:\/\//i.test(s) ? s : `https://${s}`); } catch { err(); }
+  const host = u.hostname.toLowerCase();
+  if (u.username || u.port || !hosts.some(h => host === h || host.endsWith(`.${h}`)) || u.pathname.length < 2) err();
+  const id = u.pathname === '/profile.php' ? u.searchParams.get('id') : null;
+  if (u.pathname === '/profile.php' && !/^\d+$/.test(id ?? '')) err();
+  return `https://${host}${u.pathname}${id ? `?id=${id}` : ''}`;
+}
 const parsers = {
   texts: b => Object.fromEntries(Object.keys(DEFAULTS.texts).filter(k => typeof b[k] === 'string').map(k => [k, str(b[k], 12000).trim()])),
   faq: b => {
@@ -22,8 +35,9 @@ const parsers = {
     if (ga4 && !/^G-[A-Z0-9]{6,14}$/.test(ga4)) bad('O ID do Google Analytics 4 tem o formato G-XXXXXXXXXX.');
     if (pixel && !/^\d{10,20}$/.test(pixel)) bad('O ID do Meta Pixel tem só números.');
     const mail = line(b.contactEmail, 160); if (mail && !validEmail(mail)) bad('Confira o e-mail de contato.');
+    const instagram = social(b.instagram, 'Instagram', ['instagram.com'], /^[\w.]{1,30}$/), facebook = social(b.facebook, 'Facebook', ['facebook.com', 'fb.com'], /^[\w.-]{3,60}$/);
     const days = Number(b.retentionDays); if (!Number.isInteger(days) || days < 30 || days > 1825) bad('Guarde os cadastros entre 30 e 1825 dias.');
-    return { whatsapp: w, whatsappMsg: line(b.whatsappMsg, 300), contactEmail: mail, ga4, pixel, indexable: b.indexable === true, retentionDays: days };
+    return { whatsapp: w, whatsappMsg: line(b.whatsappMsg, 300), contactEmail: mail, instagram, facebook, ga4, pixel, indexable: b.indexable === true, retentionDays: days };
   },
   mail: b => {
     const keys = DEFAULTS.mail.fields.map(f => f.key), fields = (Array.isArray(b.fields) ? b.fields : []).filter((f, i, a) => keys.includes(f?.key) && a.findIndex(x => x.key === f.key) === i);

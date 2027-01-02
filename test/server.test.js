@@ -93,6 +93,17 @@ test('WhatsApp e medição', async () => {
   assert.equal((await adm('PUT', 'settings/site', { ...site, whatsapp: '55 11 98765-4321', ga4: 'G-ABC1234567' })).status, 200);
   home = await (await fetch(U)).text(); assert.match(home, /wa\.me\/5511987654321/); assert.match(home, /id="cookies"/);
 });
+test('redes sociais no rodapé', async () => {
+  const { site } = await (await adm('GET', 'state')).json(), put = x => adm('PUT', 'settings/site', { ...site, ...x });
+  let home = await (await fetch(U)).text(); assert.ok(!home.includes('class="social"'));
+  for (const x of ['javascript:alert(1)', 'https://instagram.com.golpe.net/a', 'https://exemplo.com/regato', 'https://instagram.com/', 'a"b']) assert.equal((await put({ instagram: x })).status, 422, x);
+  assert.equal((await put({ facebook: 'https://facebook.com/profile.php' })).status, 422);
+  assert.equal((await put({ instagram: '@regato.teste', facebook: 'facebook.com/profile.php?id=123&ref=x' })).status, 200);
+  home = await (await fetch(U)).text();
+  assert.match(home, /href="https:\/\/www\.instagram\.com\/regato\.teste"/); assert.match(home, /href="https:\/\/facebook\.com\/profile\.php\?id=123"/);
+  assert.equal((await put({ instagram: 'https://www.instagram.com/regato.teste/?igsh=abc', facebook: '' })).status, 200);
+  home = await (await fetch(U)).text(); assert.match(home, /instagram\.com\/regato\.teste\/"/); assert.ok(!home.includes('data-track="facebook"'));
+});
 test('logo: SVG seguro entra, SVG com script não', async () => {
   const svg = x => new TextEncoder().encode(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 60">${x}<rect width="200" height="60" fill="green"/></svg>`);
   const raw = { 'Content-Type': 'application/octet-stream' };

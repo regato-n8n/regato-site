@@ -17,6 +17,14 @@ const WA_ICON = `<svg viewBox="0 0 80 88" width="80" height="88" aria-hidden="tr
 <g class="wa-top"><circle cx="40" cy="40" r="36" fill="url(#wa-f)"/><circle cx="40" cy="40" r="35.1" fill="none" stroke="url(#wa-r)" stroke-width="1.8"/>
 <path fill="url(#wa-h)" d="M40 7.5C56 7.5 68.5 17.5 70.5 30C62 24.5 51.5 22 40 22S18 24.5 9.5 30C11.5 17.5 24 7.5 40 7.500Z"/>
 <g transform="translate(18.4 18.2) scale(1.8)"><g fill="#0b5c2c">${[1.7, 1.3, .9, .45].map(y => `<use href="#wa-p" y="${y}"/>`).join('')}</g><use href="#wa-p" fill="url(#wa-g)"/></g></g></svg>`;
+const SOCIAL = [
+  ['instagram', 'Instagram', '<rect x="1.9" y="1.9" width="20.2" height="20.2" rx="5.8" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.7" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.7" cy="6.3" r="1.450" fill="currentColor"/>'],
+  ['facebook', 'Facebook', '<path fill="currentColor" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073Z"/>'],
+];
+const socialLinks = site => {
+  const on = SOCIAL.filter(([k]) => site[k]);
+  return on.length ? `<div class="social">${on.map(([k, name, d]) => `<a href="${esc(site[k])}" target="_blank" rel="noopener" data-track="${k}" aria-label="${name} da Regato Minérios"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">${d}</svg></a>`).join('')}</div>` : '';
+};
 const NAV = [['#materiais', 'Materiais'], ['#sustentabilidade', 'Sustentabilidade'], ['#compromisso', 'Compromisso'], ['#como-funciona', 'Como funciona'], ['#perguntas', 'Perguntas']];
 
 export const siteUrl = () => (process.env.SITE_URL || '').replace(/\/$/, '');
@@ -77,7 +85,7 @@ function header(path) {
 
 function footer({ t, site }) {
   return `<footer class="foot"><div class="wrap foot-in">
-<div class="foot-brand">${logo()}<p>${br(t('rod.texto'))}</p></div>
+<div class="foot-brand">${logo()}<p>${br(t('rod.texto'))}</p>${socialLinks(site)}</div>
 <nav aria-label="Rodapé">${NAV.map(([h, l]) => `<a href="/${h}">${l}</a>`).join('')}</nav>
 <div class="foot-contact"><h2>Contato</h2>
 <a href="/#contato">Formulário de cadastro</a>
@@ -180,7 +188,7 @@ export function homePage(build) {
 </section>`;
 
   const jsonLd = { '@context': 'https://schema.org', '@graph': [
-    { '@type': 'Organization', '@id': `${url}/#org`, name: 'Regato Minérios', url: `${url}/`, logo: `${url}/logo.png`, ...(site.contactEmail && { email: site.contactEmail }), ...(site.whatsapp && { telephone: `+${site.whatsapp}` }) },
+    { '@type': 'Organization', '@id': `${url}/#org`, name: 'Regato Minérios', url: `${url}/`, logo: `${url}/logo.png`, ...(site.contactEmail && { email: site.contactEmail }), ...(site.whatsapp && { telephone: `+${site.whatsapp}` }), ...((site.instagram || site.facebook) && { sameAs: [site.instagram, site.facebook].filter(Boolean) }) },
     { '@type': 'WebSite', url: `${url}/`, name: 'Regato Minérios', inLanguage: 'pt-BR', publisher: { '@id': `${url}/#org` } },
     { '@type': 'FAQPage', mainEntity: faq.map(x => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) },
   ] };

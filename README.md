@@ -37,7 +37,7 @@ npm test
 - **Logo:** Logo e imagens > Enviar nova logo (PNG, SVG ou WebP).
 - **E-mail:** E-mail > Conta de envio. No Gmail, use uma senha de app. Depois, "Enviar e-mail de teste".
 - **Modelo do e-mail:** mesma tela, com variáveis, ordem dos campos, cores e prévia.
-- **WhatsApp, GA4 e Meta Pixel:** Contato e integrações.
+- **WhatsApp, Instagram, Facebook, GA4 e Meta Pixel:** Contato e integrações.
 - **Textos, perguntas, fotos e política de privacidade:** Textos, Perguntas e Logo e imagens.
 
 Se o e-mail falhar, o cadastro continua salvo em Cadastros e é reenviado automaticamente.

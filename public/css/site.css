@@ -172,6 +172,8 @@ main>section:not(.hero){position:relative;z-index:1}
 .foot nav,.foot-contact{display:flex;flex-direction:column;align-items:flex-start}
 .foot a,.foot button{color:#e6ece8;text-decoration:none;padding:7px 0;overflow-wrap:anywhere}.foot a:hover,.foot button:hover{color:var(--leaf);text-decoration:underline}
 .foot h2{font-size:1.25rem;letter-spacing:0;padding:7px 0}
+.social{display:flex;gap:12px;margin:22px 0 0 -8px}
+.foot .social a{display:grid;place-items:center;width:44px;height:44px;padding:0;color:#fff;transition:color .18s,transform .18s}.foot .social a:hover{color:var(--leaf);transform:translateY(-2px)}
 .foot-end{margin-top:clamp(40px,5vw,72px)}
 .foot-end{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;align-items:center;color:#a9b7ae;font-size:.9375rem;position:relative;padding-top:20px;padding-right:calc(var(--gut) + 150px)}
 .foot-end::before{content:"";position:absolute;left:var(--gut);right:var(--gut);top:0;border-top:var(--line)}

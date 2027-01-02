@@ -19,7 +19,7 @@ CREATE TABLE IF NOT EXISTS leads(
 export const DEFAULTS = {
   texts: TEXT_DEFAULTS,
   faq: FAQ_DEFAULTS,
-  site: { whatsapp: '', whatsappMsg: 'Olá! Tenho materiais para negociar com a Regato Minérios.', contactEmail: 'regato.minerios@gmail.com', ga4: '', pixel: '', indexable: false, retentionDays: 365 },
+  site: { whatsapp: '', whatsappMsg: 'Olá! Tenho materiais para negociar com a Regato Minérios.', contactEmail: 'regato.minerios@gmail.com', instagram: '', facebook: '', ga4: '', pixel: '', indexable: false, retentionDays: 365 },
   images: {}, // slot -> versão do arquivo enviado
   logo: { mode: 'padrao', v: '1' }, // padrao | svg | raster | texto
   smtp: { host: 'smtp.gmail.com', port: 465, user: '', pass: '' },

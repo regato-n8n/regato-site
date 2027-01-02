@@ -132,6 +132,8 @@ const views = {
       h('div.box', {}, h('h2', {}, 'Contato'),
         field('Número do WhatsApp', v.whatsapp, set('whatsapp'), { help: 'Código do país, DDD e número. Exemplo: 55 11 99999-9999. O botão flutuante aparece depois de salvar.', attrs: { inputmode: 'tel' } }),
         field('Mensagem inicial do WhatsApp', v.whatsappMsg, set('whatsappMsg')), field('E-mail exibido no rodapé', v.contactEmail, set('contactEmail'), { attrs: { type: 'email' } })),
+      h('div.box', {}, h('h2', {}, 'Redes sociais'), h('p', {}, 'Os ícones aparecem no rodapé. Deixe o campo vazio para esconder o ícone.'),
+        h('div.row', {}, field('Instagram', v.instagram, set('instagram'), { help: 'Link do perfil ou só o nome de usuário.', attrs: { placeholder: '@usuario' } }), field('Facebook', v.facebook, set('facebook'), { help: 'Link da página ou só o nome de usuário.', attrs: { placeholder: 'facebook.com/pagina' } }))),
       h('div.box', {}, h('h2', {}, 'Medição'), h('p', {}, 'Ao preencher um dos IDs, o aviso de cookies passa a aparecer. Nada é medido sem o aceite do visitante.'),
         h('div.row', {}, field('Google Analytics 4', v.ga4, set('ga4'), { attrs: { placeholder: 'G-XXXXXXXXXX' } }), field('Meta Pixel', v.pixel, set('pixel'), { attrs: { placeholder: 'Somente números' } }))),
       h('div.box', {}, h('h2', {}, 'Google e dados'), check('Permitir que o site apareça no Google. Deixe desligado enquanto estiver no endereço de testes.', v.indexable, set('indexable')),
