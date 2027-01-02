@@ -177,8 +177,11 @@ main>section:not(.hero){position:relative;z-index:1}
 .foot-end::before{content:"";position:absolute;left:var(--gut);right:var(--gut);top:0;border-top:var(--line)}
 .foot-end button{background:none;border:0;cursor:pointer;margin-right:24px;font-size:inherit}
 
-.wa{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));z-index:15;display:flex;align-items:center;gap:10px;min-height:54px;padding:0 20px;background:var(--forest);color:#fff;text-decoration:none;font:600 1rem/1 Saira,sans-serif;border:1px solid rgb(255 255 255/.45)}
-.wa:hover{background:var(--deep)}
+.wa{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:15;width:76px;border-radius:50%;filter:drop-shadow(0 10px 12px rgb(4 20 11/.38))}
+.wa svg{display:block;width:100%;height:auto;overflow:visible}
+.wa-top{transition:transform .18s ease-out}
+.wa:hover .wa-top{transform:translateY(-2px)}
+.wa:active .wa-top{transform:translateY(5px);transition-duration:.06s}
 .cookies{position:fixed;left:20px;bottom:20px;z-index:30;max-width:430px;background:#fff;color:var(--ink);padding:22px 24px;border-top:5px solid var(--deep);box-shadow:0 10px 40px rgb(0 0 0/.35)}
 .cookies[hidden]{display:none}.cookies div{display:flex;gap:12px;margin-top:16px}.cookies button{flex:1;min-height:48px;border:1px solid var(--ink);background:#fff;cursor:pointer;font-weight:600}.cookies button:hover{background:var(--mist)}
 
@@ -227,7 +230,7 @@ main>section:not(.hero){position:relative;z-index:1}
  .form form{grid-template-columns:1fr}.opts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.form form>*{min-width:0}
  .send .btn{width:100%}
  .foot-in{grid-template-columns:1fr}.foot-end{padding-bottom:72px;padding-right:var(--gut)}
- .wa{width:58px;height:58px;padding:0;justify-content:center}.wa span{display:none}
+ .wa{width:66px}
  .cookies{left:12px;right:12px;bottom:12px;max-width:none}
 }
 @media (max-width:359px){.opts{grid-template-columns:minmax(0,1fr)}.opts span{min-height:60px;align-items:center}.car-nav button{font-size:.8125rem}}

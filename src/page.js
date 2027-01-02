@@ -4,7 +4,19 @@ import { imageUrl, imageWidths, logoUrl } from './images.js';
 import { SLOTS } from './slots.js';
 import { MATERIAIS } from './validate.js';
 
-const WA_ICON = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.96L2 22l5.2-1.5A9.93 9.93 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.08.89.9-3-.2-.31a8.19 8.19 0 1 1 6.88 3.75Zm4.5-6.13c-.25-.13-1.46-.72-1.69-.8-.22-.09-.39-.13-.55.12-.17.25-.64.8-.78.97-.15.17-.29.19-.54.06a6.7 6.7 0 0 1-3.35-2.93c-.25-.43.25-.4.72-1.34.08-.17.04-.31-.02-.43-.06-.13-.55-1.34-.76-1.83-.2-.48-.4-.42-.55-.42h-.47c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.24 3.74 1.58.68 2.2.74 2.98.62.48-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.14-1.18-.06-.1-.23-.17-.48-.29Z"/></svg>';
+const WA_GLYPH = 'M12.04 2a9.9 9.9 0 0 0-8.5 14.96L2 22l5.2-1.5A9.93 9.93 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.08.89.9-3-.2-.31a8.19 8.19 0 1 1 6.88 3.75Zm4.5-6.13c-.25-.13-1.46-.72-1.69-.8-.22-.09-.39-.13-.55.12-.17.25-.64.8-.78.97-.15.17-.29.19-.54.06a6.7 6.7 0 0 1-3.35-2.93c-.25-.43.25-.4.72-1.34.08-.17.04-.31-.02-.43-.06-.13-.55-1.34-.76-1.83-.2-.48-.4-.42-.55-.42h-.47c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.24 3.74 1.58.68 2.2.74 2.98.62.48-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.14-1.18-.06-.1-.23-.17-.48-.29Z';
+// Botão em volume: base (espessura), face com luz vinda de cima e símbolo em relevo.
+const WA_ICON = `<svg viewBox="0 0 80 88" width="80" height="88" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="wa-b" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#0a4a26"/><stop offset=".3" stop-color="#15803f"/><stop offset="1" stop-color="#07351b"/></linearGradient>
+<radialGradient id="wa-f" cx=".36" cy=".2" r=".95"><stop stop-color="#6be07f"/><stop offset=".42" stop-color="#2fb457"/><stop offset="1" stop-color="#138040"/></radialGradient>
+<linearGradient id="wa-r" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#e4ffe6" stop-opacity=".95"/><stop offset=".45" stop-color="#e4ffe6" stop-opacity=".12"/><stop offset="1" stop-color="#05391b" stop-opacity=".55"/></linearGradient>
+<linearGradient id="wa-h" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="wa-g" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dff3e2"/></linearGradient>
+<path id="wa-p" d="${WA_GLYPH}"/></defs>
+<path fill="url(#wa-b)" d="M4 40V47A36 36 0 0 0 76 47V40Z"/>
+<g class="wa-top"><circle cx="40" cy="40" r="36" fill="url(#wa-f)"/><circle cx="40" cy="40" r="35.1" fill="none" stroke="url(#wa-r)" stroke-width="1.8"/>
+<path fill="url(#wa-h)" d="M40 7.5C56 7.5 68.5 17.5 70.5 30C62 24.5 51.5 22 40 22S18 24.5 9.5 30C11.5 17.5 24 7.5 40 7.500Z"/>
+<g transform="translate(18.4 18.2) scale(1.8)"><g fill="#0b5c2c">${[1.7, 1.3, .9, .45].map(y => `<use href="#wa-p" y="${y}"/>`).join('')}</g><use href="#wa-p" fill="url(#wa-g)"/></g></g></svg>`;
 const NAV = [['#materiais', 'Materiais'], ['#sustentabilidade', 'Sustentabilidade'], ['#compromisso', 'Compromisso'], ['#como-funciona', 'Como funciona'], ['#perguntas', 'Perguntas']];
 
 export const siteUrl = () => (process.env.SITE_URL || '').replace(/\/$/, '');
@@ -35,7 +47,7 @@ function shell({ title, description, path, body, ctx, jsonLd }) {
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${esc(url + path)}"><meta property="og:image" content="${esc(url)}/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.png?v=${ctx.build}" type="image/png" sizes="96x96"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css?v=${ctx.build}">
 <script type="application/json" id="cfg">${JSON.stringify(cfg).replace(/</g, '\\u003c')}</script>
@@ -47,7 +59,7 @@ ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(
 ${header(path)}
 <main id="conteudo">${body}</main>
 ${footer(ctx)}
-${site.whatsapp ? `<a class="wa" href="${esc(waLink(site))}" target="_blank" rel="noopener" data-track="whatsapp" aria-label="Conversar pelo WhatsApp">${WA_ICON}<span>WhatsApp</span></a>` : ''}
+${site.whatsapp ? `<a class="wa" href="${esc(waLink(site))}" target="_blank" rel="noopener" data-track="whatsapp" aria-label="Conversar pelo WhatsApp">${WA_ICON}</a>` : ''}
 ${site.ga4 || site.pixel ? `<section class="cookies" id="cookies" aria-label="Preferências de cookies" hidden>
 <p>Podemos usar cookies para medir visitas e campanhas? O site funciona normalmente sem eles. <a href="/privacidade#politica">Política de privacidade</a></p>
 <div><button type="button" data-consent="nao">Recusar</button><button type="button" data-consent="sim">Aceitar</button></div></section>` : ''}
